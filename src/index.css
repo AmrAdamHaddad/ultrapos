@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: "Cairo", sans-serif;
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-cairo);
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 0;
+    size: 80mm auto; /* Thermal printer width */
+  }
+  
+  body {
+    visibility: hidden;
+  }
+  
+  #printable-area {
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 10px;
+    background: white;
+    color: black;
+    display: block !important; /* Override 'hidden' class */
+  }
+  
+  #printable-area * {
+    visibility: visible;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
